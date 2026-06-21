@@ -1,9 +1,58 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <script type="module" src="common.mjs"></script>
-        <script type="module" src="web.mjs"></script>
-    </head>
-    <body>
-    </body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commemorative Days Calendar</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="web.mjs"></script>
+  </head>
+
+  <body>
+    <header>
+      <h1>Commemorative Days Calendar</h1>
+    </header>
+
+    <main>
+      <section aria-labelledby="selected-month">
+        <div class="calendar-controls">
+          <button id="previous-month-button" type="button">
+            Previous month
+          </button>
+
+          <label>
+            Month
+            <select id="month-select"></select>
+          </label>
+
+          <label>
+            Year
+            <input id="year-input" type="number" min="1900" max="2100" />
+          </label>
+
+          <button id="next-month-button" type="button">Next month</button>
+        </div>
+
+        <h2 id="selected-month" aria-live="polite"></h2>
+
+        <table>
+          <caption id="calendar-caption"></caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Sunday</th>
+              <th scope="col">Monday</th>
+              <th scope="col">Tuesday</th>
+              <th scope="col">Wednesday</th>
+              <th scope="col">Thursday</th>
+              <th scope="col">Friday</th>
+              <th scope="col">Saturday</th>
+            </tr>
+          </thead>
+
+          <tbody id="calendar-body"></tbody>
+        </table>
+      </section>
+    </main>
+  </body>
 </html>
